@@ -750,12 +750,12 @@ if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{if(activeTab==='
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&sim.running){sim.running=false;sim.last=null;cancelAnimationFrame(sim.raf);$('expStart').textContent='계속 관찰하기';$('labRunStatus').textContent='일시정지 · 계속 관찰하려면 버튼을 누르세요.';}});
 
 const stages=[
-{start:0,name:'양쪽 정화 작전',period:1620,life:6100,waste:.66,lanes:2,fill:4.4,message:'양쪽 콩팥에서 노폐물을 골라 내세요!'},
-{start:30000,name:'정화 가속!',period:1510,life:5650,waste:.67,lanes:2,fill:4.5,message:'흐름이 빨라져요. 방광도 함께 살펴봐요!'},
-{start:60000,name:'능숙한 정화 요원',period:1380,life:5200,waste:.68,lanes:2,fill:4.6,message:'양쪽을 번갈아 살피며 콤보를 이어가요!'},
-{start:90000,name:'고속 정화 작전',period:1090,life:4500,waste:.69,lanes:2,fill:4.9,message:'고속 미션 시작! 노폐물을 놓치지 마세요!'},
-{start:112000,name:'공장 비상사태',period:950,life:4000,waste:.70,lanes:2,fill:5.1,message:'한층 더 빨라졌어요. 배출 타이밍에 집중!'},
-{start:135000,name:'최후의 정화 작전',period:760,life:3400,waste:.72,lanes:2,fill:5.4,message:'마지막 45초! 최고 속도 정화 작전!'}
+{start:0,name:'양쪽 정화 작전',period:1160,life:4150,waste:.61,lanes:2,fill:5.1,message:'양쪽 콩팥에서 노폐물을 골라 내세요!'},
+{start:30000,name:'정화 가속!',period:970,life:3400,waste:.59,lanes:2,fill:5.7,message:'흐름이 빨라져요. 방광도 함께 살펴봐요!'},
+{start:60000,name:'능숙한 정화 요원',period:800,life:2850,waste:.57,lanes:2,fill:6.2,message:'양쪽을 번갈아 살피며 콤보를 이어가요!'},
+{start:90000,name:'고속 정화 작전',period:650,life:2300,waste:.55,lanes:2,fill:7.1,message:'고속 미션 시작! 노폐물을 놓치지 마세요!'},
+{start:112000,name:'공장 비상사태',period:500,life:1800,waste:.53,lanes:2,fill:8.0,message:'한층 더 빨라졌어요. 배출 타이밍에 집중!'},
+{start:135000,name:'최후의 정화 작전',period:360,life:1250,waste:.50,lanes:2,fill:9.0,message:'마지막 45초! 최고 속도 정화 작전!'}
 ];
 const DURATION=180000,GAME_FILTER_WINDOW=.76;let current=null,frame=0,pendingTab=null,audioCtx=null,soundOn=true;const laneEls=[$('lane0'),$('lane1')];let best=0;try{best=Number(localStorage.getItem('kidneyTycoonBestBranchV2'))||0;}catch(e){}function bestLabel(){$('bestLabel').textContent=best?'최고 기록 '+best.toLocaleString()+'점':'최고 기록 아직 없음'}bestLabel();
 // Activity 3 uses two renal vessel loops attached to shared arteries and veins.
