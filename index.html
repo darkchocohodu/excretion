@@ -750,12 +750,12 @@ if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{if(activeTab==='
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&sim.running){sim.running=false;sim.last=null;cancelAnimationFrame(sim.raf);$('expStart').textContent='계속 관찰하기';$('labRunStatus').textContent='일시정지 · 계속 관찰하려면 버튼을 누르세요.';}});
 
 const stages=[
-{start:0,name:'양쪽 정화 작전',period:1160,life:4150,waste:.61,lanes:2,fill:5.1,message:'양쪽 콩팥에서 노폐물을 골라 내세요!'},
-{start:30000,name:'정화 가속!',period:970,life:3400,waste:.59,lanes:2,fill:5.7,message:'흐름이 빨라져요. 방광도 함께 살펴봐요!'},
-{start:60000,name:'능숙한 정화 요원',period:800,life:2850,waste:.57,lanes:2,fill:6.2,message:'양쪽을 번갈아 살피며 콤보를 이어가요!'},
-{start:90000,name:'고속 정화 작전',period:650,life:2300,waste:.55,lanes:2,fill:7.1,message:'고속 미션 시작! 노폐물을 놓치지 마세요!'},
-{start:112000,name:'공장 비상사태',period:580,life:2100,waste:.53,lanes:2,fill:8.0,message:'한층 더 빨라졌어요. 배출 타이밍에 집중!'},
-{start:135000,name:'최후의 정화 작전',period:470,life:1700,waste:.50,lanes:2,fill:9.0,message:'마지막 45초! 최고 속도 정화 작전!'}
+{start:0,name:'양쪽 정화 작전',period:1320,life:4700,waste:.63,lanes:2,fill:4.8,message:'양쪽 콩팥에서 노폐물을 골라 내세요!'},
+{start:30000,name:'정화 가속!',period:1130,life:4100,waste:.61,lanes:2,fill:5.2,message:'흐름이 빨라져요. 방광도 함께 살펴봐요!'},
+{start:60000,name:'능숙한 정화 요원',period:970,life:3500,waste:.59,lanes:2,fill:5.7,message:'양쪽을 번갈아 살피며 콤보를 이어가요!'},
+{start:90000,name:'고속 정화 작전',period:820,life:2950,waste:.57,lanes:2,fill:6.2,message:'고속 미션 시작! 노폐물을 놓치지 마세요!'},
+{start:112000,name:'공장 비상사태',period:730,life:2650,waste:.55,lanes:2,fill:6.8,message:'한층 더 빨라졌어요. 배출 타이밍에 집중!'},
+{start:135000,name:'최후의 정화 작전',period:630,life:2300,waste:.53,lanes:2,fill:7.2,message:'마지막 45초! 최고 속도 정화 작전!'}
 ];
 const DURATION=180000,GAME_FILTER_WINDOW=.76;let current=null,frame=0,pendingTab=null,audioCtx=null,soundOn=true;const laneEls=[$('lane0'),$('lane1')];let best=0;try{best=Number(localStorage.getItem('kidneyTycoonBestBranchV2'))||0;}catch(e){}function bestLabel(){$('bestLabel').textContent=best?'최고 기록 '+best.toLocaleString()+'점':'최고 기록 아직 없음'}bestLabel();
 // Activity 3 uses two renal vessel loops attached to shared arteries and veins.
@@ -911,10 +911,10 @@ function markMissed(p){
 function passParticle(p){if(!p.active)return;markMissed(p);p.active=false;p.el.remove();}
 function drain(){let g=current;if(!g||g.paused||!g.running||g.bladder<70)return;g.bladder=0;g.fullFor=0;g.drains++;$('bladderMachine').classList.add('emptying');setTimeout(()=>$('bladderMachine').classList.remove('emptying'),450);notice('오줌 배출 완료!',1400);tone('drain');updateHUD();}
 $('drainBtn').onclick=drain;
-function updateHUD(){let g=current;if(!g)return;let remaining=Math.max(0,Math.ceil((DURATION-g.elapsed)/1000));$('timer').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');$('timeBar').style.width=(100*(1-g.elapsed/DURATION))+'%';$('score').textContent=g.score.toLocaleString();$('combo').textContent=g.combo+'콤보';$('bladderPct').textContent=Math.floor(g.bladder)+'%';$('bladderMeter').style.width=g.bladder+'%';drawGameScene();$('drainBtn').disabled=g.bladder<70||g.paused||!g.running;$('bladderCard').classList.toggle('warning',g.bladder>=100);$('bladderMsg').textContent=g.bladder>=100?'가득 찼어요! 2초마다 감점돼요.':g.bladder>=70?'지금 오줌을 배출할 수 있어요!':'70% 이상 차면 배출할 수 있어요.';$('missCount').textContent=g.missed+'개';$('missMeter').style.width=Math.min(100,100*g.missed/Math.max(10,g.total))+'%';}
+function updateHUD(){let g=current;if(!g)return;let remaining=Math.max(0,Math.ceil((DURATION-g.elapsed)/1000));$('timer').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');$('timeBar').style.width=(100*(1-g.elapsed/DURATION))+'%';$('score').textContent=g.score.toLocaleString();$('combo').textContent=g.combo+'콤보';$('bladderPct').textContent=Math.floor(g.bladder)+'%';$('bladderMeter').style.width=g.bladder+'%';drawGameScene();$('drainBtn').disabled=g.bladder<70||g.paused||!g.running;$('bladderCard').classList.toggle('warning',g.bladder>=100);$('bladderMsg').textContent=g.bladder>=100?'가득 찼어요! 3초마다 감점돼요.':g.bladder>=70?'지금 오줌을 배출할 수 있어요!':'70% 이상 차면 배출할 수 있어요.';$('missCount').textContent=g.missed+'개';$('missMeter').style.width=Math.min(100,100*g.missed/Math.max(10,g.total))+'%';}
 function tick(now){let g=current;if(!g||!g.running||g.paused)return;if(!g.last)g.last=now;let delta=Math.max(0,now-g.last);g.last=now;g.elapsed=Math.min(DURATION,g.elapsed+delta);let idx=0;while(idx+1<stages.length&&g.elapsed>=stages[idx+1].start)idx++;if(idx!==g.stage)setStage(idx);const stage=stages[g.stage];for(let i=0;i<stage.lanes;i++){if(g.elapsed>=g.nextSpawn[i]&&g.elapsed+stage.life*1.07<=DURATION){setupParticle(i,stage);g.nextSpawn[i]=g.elapsed+stage.period*(.83+Math.random()*.34);}}
 for(const p of g.particles){if(!p.active)continue;if(g.elapsed-p.born>=p.life)passParticle(p);else position(p);}g.particles=g.particles.filter(p=>p.active);updateDrops();
-if(g.bladder>=100){g.fullFor+=delta;if(g.fullFor>=2000){g.fullFor-=2000;g.overflows++;g.score=Math.max(0,g.score-15);g.combo=0;notice('방광이 가득 찼어요! −15점',1700);tone('bad')}}else g.fullFor=0;
+if(g.bladder>=100){g.fullFor+=delta;if(g.fullFor>=3000){g.fullFor-=3000;g.overflows++;g.score=Math.max(0,g.score-15);g.combo=0;notice('방광이 가득 찼어요! −15점',1700);tone('bad')}}else g.fullFor=0;
 if(g.elapsed>=g.noticeUntil){$('gameNotice').textContent='콩팥을 지나기 전 노폐물을 눌러 방광을 채우세요.';}
 updateHUD();if(g.elapsed>=DURATION){finish();return}frame=requestAnimationFrame(tick);}
 function closeModals(){$('resultModal').classList.remove('open');$('pauseModal').classList.remove('open');}
