@@ -754,8 +754,8 @@ const stages=[
 {start:30000,name:'정화 가속!',period:970,life:3400,waste:.59,lanes:2,fill:5.7,message:'흐름이 빨라져요. 방광도 함께 살펴봐요!'},
 {start:60000,name:'능숙한 정화 요원',period:800,life:2850,waste:.57,lanes:2,fill:6.2,message:'양쪽을 번갈아 살피며 콤보를 이어가요!'},
 {start:90000,name:'고속 정화 작전',period:650,life:2300,waste:.55,lanes:2,fill:7.1,message:'고속 미션 시작! 노폐물을 놓치지 마세요!'},
-{start:112000,name:'공장 비상사태',period:500,life:1800,waste:.53,lanes:2,fill:8.0,message:'한층 더 빨라졌어요. 배출 타이밍에 집중!'},
-{start:135000,name:'최후의 정화 작전',period:360,life:1250,waste:.50,lanes:2,fill:9.0,message:'마지막 45초! 최고 속도 정화 작전!'}
+{start:112000,name:'공장 비상사태',period:580,life:2100,waste:.53,lanes:2,fill:8.0,message:'한층 더 빨라졌어요. 배출 타이밍에 집중!'},
+{start:135000,name:'최후의 정화 작전',period:470,life:1700,waste:.50,lanes:2,fill:9.0,message:'마지막 45초! 최고 속도 정화 작전!'}
 ];
 const DURATION=180000,GAME_FILTER_WINDOW=.76;let current=null,frame=0,pendingTab=null,audioCtx=null,soundOn=true;const laneEls=[$('lane0'),$('lane1')];let best=0;try{best=Number(localStorage.getItem('kidneyTycoonBestBranchV2'))||0;}catch(e){}function bestLabel(){$('bestLabel').textContent=best?'최고 기록 '+best.toLocaleString()+'점':'최고 기록 아직 없음'}bestLabel();
 // Activity 3 uses two renal vessel loops attached to shared arteries and veins.
